@@ -126,3 +126,20 @@ db.books.aggregate([
         }
     }
 ]).sort({ totalBooks: -1});
+
+
+//==========================================================
+// Task 5: Indexing
+//==========================================================
+// Create an index on the title field for faster searches
+db.books.createIndex({ title: 1});
+
+
+// Create a compound index on author and published_year
+db.books.createIndex({ author: 1, published_year: -1});
+
+
+// Use the explain() method to demonstrate the performance improvement with your indexes
+db.books.find({ 
+    title: "The Alchemist"
+}).explain("executionStats");
